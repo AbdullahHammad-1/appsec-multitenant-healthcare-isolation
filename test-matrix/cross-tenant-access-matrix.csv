@@ -1,0 +1,12 @@
+workflow,resource,caller_tenant,target_tenant,expected,observed_pre_fix,observed_post_fix
+view_patient_record,/api/patients/{id},tenant_b,tenant_a,deny,allow,deny
+edit_patient_record,/api/patients/{id},tenant_b,tenant_a,deny,allow,deny
+view_appointment,/api/appointments/{id},tenant_b,tenant_a,deny,allow,deny
+view_clinical_note,/api/clinical-notes/{id},tenant_b,tenant_a,deny,deny,deny
+list_patients,/api/patients,tenant_b,tenant_a,deny,deny,deny
+view_patient_record_cached,/api/patients/{id} (2nd request, cache hit),tenant_b,tenant_a,deny,allow,deny
+download_document,/api/documents/{id},tenant_b,tenant_a,deny,allow,deny
+view_admin_report,/api/admin/reports,tenant_b,tenant_a,deny,deny,deny
+update_org_settings,/api/org/settings,tenant_b,tenant_a,deny,deny,deny
+view_patient_record,/api/patients/{id},tenant_a,tenant_a,allow,allow,allow
+view_appointment,/api/appointments/{id},tenant_a,tenant_a,allow,allow,allow
